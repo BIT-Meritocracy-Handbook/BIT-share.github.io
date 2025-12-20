@@ -1,0 +1,35 @@
+name: Publish docs via GitHub Pages
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    name: Update docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current repository
+        uses: actions/checkout@v2
+        
+      - name: Checkout source repository
+        uses: actions/checkout@v2
+        with:
+          repository: BIT-Meritocracy-Handbook/BIT-share-doc
+          ref: main
+          path: source-repo
+
+      - name: Install dependencies
+        run: |
+          cd source-repo
+          pip install -r requirements.txt
+
+      - name: Build docs
+        run: |
+          cd source-repo
+          mkdocs build
+
+      - name: Deploy docs to gh-mkdocs branch
+        uses: mhausenblas/mkdocs-deploy-gh-pages@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONFIG_FILE: source-repo/mkdocs.yml
+          EXTRA_PACKAGES: build-base
+          TARGET_BRANCH: gh-mkdocs
