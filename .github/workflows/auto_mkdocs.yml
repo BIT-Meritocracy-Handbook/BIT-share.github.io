@@ -31,5 +31,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CONFIG_FILE: source-repo/mkdocs.yml
-          EXTRA_PACKAGES: build-base
+          EXTRA_PACKAGES: build-base mkdocs-material mkdocs-add-number-plugin mkdocs-git-authors-plugin mkdocs-minify-plugin mkdocs-redirects jieba
           TARGET_BRANCH: gh-mkdocs
