@@ -24,12 +24,12 @@ jobs:
       - name: Build docs
         run: |
           cd source-repo
-          mkdocs build
+          mkdocs build --clean
 
-      - name: Deploy docs to gh-mkdocs branch
-        uses: mhausenblas/mkdocs-deploy-gh-pages@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CONFIG_FILE: source-repo/mkdocs.yml
-          EXTRA_PACKAGES: build-base mkdocs-material mkdocs-add-number-plugin mkdocs-git-authors-plugin mkdocs-minify-plugin mkdocs-redirects jieba
-          TARGET_BRANCH: gh-mkdocs
+      - name: Deploy site to gh-mkdocs branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: source-repo/site
+          publish_branch: gh-mkdocs
+          force_orphan: true
